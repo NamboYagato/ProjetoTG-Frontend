@@ -28,3 +28,10 @@ export function buscarProdutos(nomeProduto) {
 export function detalheProduto(id) {
   return call("/produtos/" + id);
 }
+
+export async function produtoNovo(nome, valor, idMercado, vistoEm) {
+  return await call("/produtos", {
+    method: "POST",
+    body: { nome: nome, valor: valor, idMercado: idMercado, vistoEm: vistoEm },
+  });
+}

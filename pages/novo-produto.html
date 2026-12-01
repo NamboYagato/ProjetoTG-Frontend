@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projeto-TG</title>
+  </head>
+  <body>
+    <div>
+      <button id="back-button">←</button>
+      <form id="form-busca-produto" action="/pages/produtos.html">
+        <input type="search" name="name" />
+        <button type="submit">🔍</button>
+      </form>
+      <button id="user-state" hidden></button>
+    </div>
+    <div>
+      <p id="mensagem" hidden></p>
+      <form id="form-novo-produto" action="/pages/produto.html">
+        <div>
+          <label for="nome-produto">Nome</label>
+          <input type="text" id="nome-produto" />
+        </div>
+        <div>
+          <label for="valor-produto">Valor</label>
+          <input type="number" step="0.01" id="valor-produto" />
+        </div>
+        <div>
+          <label for="mercado-select">Mercado</label>
+          <select id="mercado-select">
+            <option value="">Selecione um mercado</option>
+          </select>
+        </div>
+        <div>
+          <label for="visto-em">Quando foi visto</label>
+          <input type="datetime-local" id="visto-em" />
+        </div>
+        <button type="submit">Postar</button>
+      </form>
+    </div>
+    <script type="module" src="/assets/js/novoProduto.js"></script>
+  </body>
+</html>

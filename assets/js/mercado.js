@@ -27,7 +27,7 @@ async function load() {
     endereco.textContent = `${mercado.rua} ${mercado.numero}, ${mercado.bairro}, ${nomeCidade(mercado.cidade)}, ${mercado.cep}`;
     render(mercado.produtos);
     if (isLoggedIn()) {
-      novoProduto.href = "/pages/novo-produto.html?mercado=" + id;
+      novoProduto.href = "/pages/novo-produto.html?mercadoId=" + id;
       novoProduto.textContent = "Adicionar produto";
       novoProduto.hidden = false;
     }
@@ -46,7 +46,7 @@ function render(produtos) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "/pages/produto.html?id=" + produto.id;
-    a.textContent = `${produto.nome} ${produto.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`;
+    a.textContent = `${produto.nome}, ${produto.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`;
     li.append(a);
     listaProdutos.append(li);
   });

@@ -18,7 +18,10 @@ async function load() {
   try {
     const mercados = await listarMercados();
     mercadosDropList(mercados);
-  } catch (e) {}
+  } catch (e) {
+    mensagem.textContent = e.message;
+    mensagem.hidden = false;
+  }
 }
 
 function mercadosDropList(mercados) {
@@ -49,8 +52,6 @@ novoProdutoForm.addEventListener("submit", async (event) => {
   const vistoEm = vistoEmField.value
     ? new Date(vistoEmField.value).toISOString()
     : null;
-  console.log(nome === null);
-  console.log(valor);
   if (nome === "" && valor === "" && mercadoSelect.value === "") {
     mensagem.textContent =
       "Informe o nome, o valor e selecione um mercado para o produto.";
@@ -86,22 +87,20 @@ novoProdutoForm.addEventListener("submit", async (event) => {
       mercadoSelect.value,
       vistoEm,
     );
-    console.log("Produto retornado:", produto);
-    console.log("ID:", produto?.id);
-    console.log("URL:", "/pages/produto.html?id=" + produto?.id);
 
     location.assign("/pages/produto.html?id=" + produto.id);
 
-    console.log("Cheguei depois do assign");
   } catch (e) {
-    mensagem.textContent = e.mensagem;
+    mensagem.textContent = e.message;
     mensagem.hidden = false;
   }
 });
 
+const campoBusca = formBuscarProduto.querySelector("input[name='name']");
+
 formBuscarProduto.addEventListener("submit", () => {
-  if (!formBuscarProduto.value.trim()) {
-    formBuscarProduto.removeAttribute("name");
+  if (!campoBusca.value.trim()) {
+    campoBusca.removeAttribute("name");
   }
 });
 

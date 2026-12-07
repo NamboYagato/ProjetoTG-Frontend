@@ -27,7 +27,7 @@ function render(produtos) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "/pages/produto.html?id=" + produto.id;
-    a.textContent = `${produto.nome} ${produto.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`;
+    a.textContent = `${produto.nome} ${produto.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} (${produto.mercado.nome})`;
     li.append(a);
     listaProdutos.append(li);
   });

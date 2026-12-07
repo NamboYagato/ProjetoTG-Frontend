@@ -35,3 +35,10 @@ export async function produtoNovo(nome, valor, idMercado, vistoEm) {
     body: { nome: nome, valor: valor, idMercado: idMercado, vistoEm: vistoEm },
   });
 }
+
+export async function votar(value, id) {
+  return await call("/produtos/" + id + "/votos", {
+    method: "POST",
+    body: { votos: value },
+  });
+}

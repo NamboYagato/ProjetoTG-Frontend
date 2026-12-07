@@ -1,5 +1,6 @@
 import { buscarProdutos } from "./services.js";
 import { setupSessionButton, setupBackButton } from "./header.js";
+import { formatarValor } from "./enumFormatter.js";
 
 const userState = document.getElementById("user-state");
 const listaProdutos = document.getElementById("produtos");
@@ -27,7 +28,7 @@ function render(produtos) {
     const li = document.createElement("li");
     const a = document.createElement("a");
     a.href = "/pages/produto.html?id=" + produto.id;
-    a.textContent = `${produto.nome} ${produto.valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} (${produto.mercado.nome})`;
+    a.textContent = `${produto.nome} ${formatarValor(produto.valor)} (${produto.mercado.nome})`;
     li.append(a);
     listaProdutos.append(li);
   });

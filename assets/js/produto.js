@@ -14,6 +14,9 @@ const trueButton = document.getElementById("true-button");
 const falseButton = document.getElementById("false-button");
 const totalCorreto = document.getElementById("total-correto");
 const totalIncorreto = document.getElementById("total-incorreto");
+const vistoEm = document.getElementById("visto-em");
+const criadoEm = document.getElementById("criado-em");
+const editadoEm = document.getElementById("editado-em");
 
 async function load() {
   mensagem.textContent = "";
@@ -34,6 +37,10 @@ async function load() {
     }
     mercado.textContent = produto.mercado.nome;
     dono.textContent = produto.usuario.nome;
+    vistoEm.textContent = `Visto em: ${formatarData(produto.vistoEm)}`;
+    criadoEm.textContent = `Cadastrado em: ${formatarData(produto.criadoEm)}`;
+    editadoEm.textContent = `Editado em: ${formatarData(produto.editadoEm)}`;
+    editadoEm.hidden = !produto.editadoEm;
     totalCorreto.textContent = produto.totalCorreto;
     totalIncorreto.textContent = produto.totalIncorreto;
   } catch (e) {
@@ -63,6 +70,19 @@ async function votarNoProduto(valor) {
   } catch (e) {
     mensagem.textContent = e.message;
   }
+}
+
+function formatarData(data) {
+  if (!data) return "Não informado";
+
+  const dataFormatada = new Date(data);
+
+  if (isNaN(dataFormatada.getTime())) return "Data inválida";
+
+  return dataFormatada.toLocaleString("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
 }
 
 trueButton.addEventListener("click", () => votarNoProduto(trueButton.value));
